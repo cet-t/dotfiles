@@ -34,43 +34,6 @@ return {
 				vim.lsp.enable("clangd")
 			end
 
-			-- C#
-			if vim.fn.executable("csharp-ls") == 1 then
-				vim.lsp.config("csharp_ls", {
-					on_attach = on_attach,
-					capabilities = caps,
-					root_markers = { "*.sln", "*.csproj", ".git" },
-				})
-				vim.lsp.enable("csharp_ls")
-			end
-
-			-- Zig
-			if vim.fn.executable("zls") == 1 then
-				vim.lsp.config("zls", {
-					on_attach = on_attach,
-					capabilities = caps,
-					root_markers = { "build.zig", ".git" },
-				})
-				vim.lsp.enable("zls")
-			end
-
-			-- Go
-			if vim.fn.executable("gopls") == 1 then
-				vim.lsp.config("gopls", {
-					on_attach = on_attach,
-					capabilities = caps,
-					settings = {
-						gopls = {
-							analyses = { unusedparams = true },
-							staticcheck = true,
-							gofumpt = true,
-						},
-					},
-					root_markers = { "go.mod", "go.work", ".git" },
-				})
-				vim.lsp.enable("gopls")
-			end
-
 			-- Python
 			if vim.fn.executable("pyright") == 1 then
 				local function pyright_on_attach(client, bufnr)
