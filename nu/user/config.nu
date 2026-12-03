@@ -1,6 +1,24 @@
 export-env {
   $env.config.show_banner = false
 
+  let indicator = if (is-admin) { "# " } else { "$ " };
+  $env.PROMPT_INDICATOR = $indicator;
+  $env.PROMPT_INDICATOR_VI_INSERT = "> "
+  $env.PROMPT_INDICATOR_VI_NORMAL = $indicator;
+  $env.PROMPT_COMMAND = {||
+    let host = (hostname);
+    let user = ($env.USER? | default (whoami | str trim));
+    let home = $nu.home-dir;
+    let dir = if ($env.PWD | str starts-with $home) {
+      $env.PWD | str replace $home "~"
+    } else {
+      $env.PWD
+    };
+    
+    # cets0@cetx3d:~\dotfiles>
+    $"(ansi green)($user)(ansi reset)@(ansi grey)($host)(ansi reset):(ansi cyan)($dir)(ansi reset)"
+  }
+
   $env.PROMPT_COMMAND_RIGHT = {||
     date now | format date "%Y-%m-%d %H:%M:%S"
   }

@@ -13,6 +13,11 @@ return {
 				dependencies = { "rafamadriz/friendly-snippets" },
 				config = function()
 					require("luasnip.loaders.from_vscode").lazy_load()
+
+					local extend = require("luasnip").filetype_extend
+					extend("javascriptreact", { "javascript", "html" })
+					extend("typescript", { "javascript" })
+					extend("typescriptreact", { "typescript", "javascript", "html" })
 				end,
 			},
 		},

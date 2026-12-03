@@ -109,10 +109,17 @@ return {
 			end
 
 			-- TypeScript / JavaScript
-			if vim.fn.executable("typescript-language-server") == 1 then
+			-- TS 7+ is native and ships no tsserver.js, so typescript-language-server fails on it; use `tsc --lsp`.
+			local ts_native = false
+			if vim.fn.executable("tsc") == 1 then
+				local out = vim.system({ "tsc", "--version" }, { text = true }):wait().stdout or ""
+				ts_native = (tonumber(out:match("Version%s+(%d+)")) or 0) >= 7
+			end
+			if ts_native or vim.fn.executable("typescript-language-server") == 1 then
 				vim.lsp.config("ts_ls", {
 					on_attach = on_attach,
 					capabilities = caps,
+					cmd = ts_native and { "tsc", "--lsp", "--stdio" } or nil,
 					filetypes = {
 						"javascript",
 						"javascriptreact",
